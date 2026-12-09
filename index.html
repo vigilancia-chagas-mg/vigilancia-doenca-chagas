@@ -1,0 +1,153 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigilância da Doença de Chagas</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f2;color:#24352b}
+header{background:#176b43;color:white;padding:24px 16px}
+header h2{margin:0 0 8px}
+header p{margin:0}
+main{max-width:850px;margin:20px auto;padding:12px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
+h3{color:#176b43;margin-top:0}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:7px;font-size:16px;background:white}
+button{padding:12px 16px;border:0;border-radius:7px;background:#176b43;color:white;font-size:15px;font-weight:bold;margin-top:15px}
+.secondary{background:#315c80}
+.danger{background:#a83232}
+.record{border:1px solid #ddd;padding:12px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
+.small{font-size:13px;color:#66736a}
+</style>
+</head>
+<body>
+<header>
+<h2>Vigilância da Doença de Chagas</h2>
+<p>Sistema de registro e acompanhamento entomológico</p>
+<p><strong>Regional: Passos – Minas Gerais</strong></p>
+</header>
+
+<main>
+<section class="card">
+<h3>Novo registro</h3>
+<form id="cadastro">
+<label>Município</label>
+<input id="municipio" required placeholder="Nome do município">
+
+<label>Localidade</label>
+<input id="localidade" required placeholder="Nome da localidade">
+
+<label>RG / Código da localidade</label>
+<input id="codigo" required placeholder="Identificação da localidade">
+
+<label>Número do imóvel</label>
+<input id="imovel" required placeholder="Número da casa">
+
+<label>Data da coleta</label>
+<input id="data" type="date" required>
+
+<label>Espécie do barbeiro</label>
+<select id="especie" required>
+<option value="">Selecione</option>
+<option>Triatoma sordida</option>
+<option>Triatoma infestans</option>
+<option>Panstrongylus megistus</option>
+<option>Rhodnius neglectus</option>
+<option>Outra / Não identificada</option>
+</select>
+
+<label>Resultado do exame</label>
+<select id="resultado" required>
+<option value="">Selecione</option>
+<option>Positivo</option>
+<option>Negativo</option>
+<option>Inconclusivo</option>
+<option>Aguardando resultado</option>
+</select>
+
+<button type="submit">Salvar registro</button>
+</form>
+</section>
+
+<section class="card">
+<h3>Registros cadastrados</h3>
+<input id="pesquisa" placeholder="Pesquisar município ou localidade..." oninput="mostrar()">
+<div id="lista"></div>
+<button class="secondary" onclick="exportar()">Exportar planilha CSV</button>
+<p class="small">Os registros desta versão ficam armazenados somente neste navegador.</p>
+</section>
+</main>
+
+<script>
+let registros=JSON.parse(localStorage.getItem("chagas_registros")||"[]");
+
+document.getElementById("cadastro").addEventListener("submit",function(e){
+e.preventDefault();
+
+let registro={
+municipio:municipio.value,
+localidade:localidade.value,
+codigo:codigo.value,
+imovel:imovel.value,
+data:data.value,
+especie:especie.value,
+resultado:resultado.value
+};
+
+registros.push(registro);
+localStorage.setItem("chagas_registros",JSON.stringify(registros));
+this.reset();
+mostrar();
+alert("Registro salvo com sucesso!");
+});
+
+function mostrar(){
+let busca=document.getElementById("pesquisa").value.toLowerCase();
+let lista=document.getElementById("lista");
+lista.innerHTML="";
+
+registros.forEach((r,i)=>{
+if((r.municipio+" "+r.localidade).toLowerCase().includes(busca)){
+lista.innerHTML+=`
+<div class="record">
+<strong>${r.municipio} - ${r.localidade}</strong><br>
+Código: ${r.codigo}<br>
+Imóvel: ${r.imovel}<br>
+Data: ${r.data}<br>
+Espécie: ${r.especie}<br>
+Resultado: <strong>${r.resultado}</strong><br>
+<button class="danger" onclick="excluir(${i})">Excluir</button>
+</div>`;
+}
+});
+if(!lista.innerHTML) lista.innerHTML="<p>Nenhum registro encontrado.</p>";
+}
+
+function excluir(i){
+if(confirm("Deseja excluir este registro?")){
+registros.splice(i,1);
+localStorage.setItem("chagas_registros",JSON.stringify(registros));
+mostrar();
+}
+}
+
+function exportar(){
+let cabecalho=["Municipio","Localidade","Codigo","Imovel","Data","Especie","Resultado"];
+let linhas=registros.map(r=>[r.municipio,r.localidade,r.codigo,r.imovel,r.data,r.especie,r.resultado]);
+let csv=[cabecalho,...linhas].map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
+let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+let link=document.createElement("a");
+link.href=URL.createObjectURL(blob);
+link.download="registros_chagas.csv";
+link.click();
+URL.revokeObjectURL(link.href);
+}
+
+mostrar();
+</script>
+</body>
+</html>
