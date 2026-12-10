@@ -1,153 +1,130 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vigilância da Doença de Chagas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAGAS INFO | Vigilância de Triatomíneos</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#f1f5f2;color:#24352b}
-header{background:#176b43;color:white;padding:24px 16px}
-header h2{margin:0 0 8px}
-header p{margin:0}
-main{max-width:850px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
-h3{color:#176b43;margin-top:0}
-label{display:block;font-weight:bold;margin:13px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:7px;font-size:16px;background:white}
-button{padding:12px 16px;border:0;border-radius:7px;background:#176b43;color:white;font-size:15px;font-weight:bold;margin-top:15px}
-.secondary{background:#315c80}
-.danger{background:#a83232}
-.record{border:1px solid #ddd;padding:12px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
-.small{font-size:13px;color:#66736a}
+:root{--navy:#14263d;--navy2:#203b59;--teal:#159b91;--bg:#f3f6fa;--ink:#1d2b3a;--muted:#718096;--line:#e5ebf1;--white:#fff;--orange:#e99a42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 24px;border-bottom:1px solid #ffffff20}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--teal);display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:18px;letter-spacing:1.5px}.brand small{color:#b9c9d9;font-size:10px;letter-spacing:1px}
+.nav-label{font-size:10px;color:#8fa5ba;letter-spacing:1.5px;margin:24px 10px 9px}.nav button{width:100%;border:0;background:transparent;color:#cbd6e2;padding:12px;border-radius:9px;text-align:left;display:flex;gap:12px;align-items:center;font-size:13px;cursor:pointer;margin:3px 0}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-foot{margin-top:auto;color:#9db0c3;font-size:11px;padding:18px 9px 4px;line-height:1.6}
+.main{flex:1;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{font-size:13px;color:var(--muted)}.user-pill{background:#edf7f6;color:#167d76;padding:9px 13px;border-radius:20px;font-size:11px;font-weight:700}
+.content{padding:28px 30px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:22px}.eyebrow{color:var(--teal);font-weight:700;font-size:10px;letter-spacing:1.7px;text-transform:uppercase}.welcome h1{margin:7px 0;font-size:26px;color:var(--navy)}.welcome p{margin:0;color:var(--muted);font-size:13px}.primary,.secondary,.danger{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:12px;cursor:pointer}.primary{background:var(--teal);color:white}.primary:hover{background:#10877f}.secondary{background:#edf2f7;color:var(--navy)}.danger{background:#fff0f0;color:#b53d3d}
+.hero{border-radius:15px;overflow:hidden;min-height:220px;background:linear-gradient(90deg,#14263df2 0%,#14263dcc 52%,#14263d20 100%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Triatoma%20infestans%20closeup.jpg') center 36%/cover;display:flex;align-items:center;padding:30px;color:#fff;margin-bottom:22px}.hero-copy{max-width:520px}.hero h2{font-size:24px;margin:8px 0}.hero p{color:#e1eaf2;font-size:13px;line-height:1.6;margin:0 0 17px}.hero .eyebrow{color:#75d6ce}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 24px}.stat,.panel,.module{background:#fff;border:1px solid var(--line);border-radius:12px}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat .num{font-size:27px;font-weight:750;color:var(--navy);margin-top:12px}.stat .hint{font-size:10px;color:var(--muted);margin-top:4px}.stat-icon{width:32px;height:32px;border-radius:9px;background:#e8f6f4;display:grid;place-items:center;color:var(--teal)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h3{font-size:15px;margin:0;color:var(--navy)}.section-head span{font-size:11px;color:var(--muted)}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{padding:18px;cursor:pointer;transition:.15s}.module:hover{transform:translateY(-2px);border-color:#9ad6d1;box-shadow:0 8px 22px #19324b0b}.module .m-icon{width:38px;height:38px;border-radius:10px;background:#edf7f6;display:grid;place-items:center;font-size:19px;margin-bottom:12px}.module h4{margin:0 0 6px;color:var(--navy);font-size:13px}.module p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.panel{padding:20px;margin-top:16px}.panel h3{font-size:15px;margin:0 0 15px;color:var(--navy)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-weight:700;background:#fafbfd}td{color:#34465a}.empty{text-align:center;color:var(--muted);padding:28px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#526477;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ec;border-radius:8px;padding:11px;font:12px Arial;color:var(--ink);background:#fff}.field textarea{min-height:75px;resize:vertical}.form-actions{display:flex;gap:9px;margin-top:17px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}.toolbar input{flex:1;min-width:180px;border:1px solid #dce4ec;border-radius:8px;padding:10px;font-size:12px}
+.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f3e1bd;border-radius:9px;color:#785b2e;font-size:11px;line-height:1.5;margin-top:14px}
+@media(max-width:850px){.sidebar{width:68px;padding:16px 8px}.brand{padding:4px 5px 20px}.brand div:last-child,.nav-label,.nav button span:not(.ico),.side-foot{display:none}.brand-mark{width:42px}.nav button{justify-content:center;padding:13px 5px}.content{padding:20px 15px}.topbar{padding:0 16px}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:22px}.hero{padding:22px;min-height:230px}.hero h2{font-size:21px}.modules{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.content{padding:17px 12px}}
 </style>
 </head>
 <body>
-<header>
-<h2>Vigilância da Doença de Chagas</h2>
-<p>Sistema de registro e acompanhamento entomológico</p>
-<p><strong>Regional: Passos – Minas Gerais</strong></p>
-</header>
-
-<main>
-<section class="card">
-<h3>Novo registro</h3>
-<form id="cadastro">
-<label>Município</label>
-<input id="municipio" required placeholder="Nome do município">
-
-<label>Localidade</label>
-<input id="localidade" required placeholder="Nome da localidade">
-
-<label>RG / Código da localidade</label>
-<input id="codigo" required placeholder="Identificação da localidade">
-
-<label>Número do imóvel</label>
-<input id="imovel" required placeholder="Número da casa">
-
-<label>Data da coleta</label>
-<input id="data" type="date" required>
-
-<label>Espécie do barbeiro</label>
-<select id="especie" required>
-<option value="">Selecione</option>
-<option>Triatoma sordida</option>
-<option>Triatoma infestans</option>
-<option>Panstrongylus megistus</option>
-<option>Rhodnius neglectus</option>
-<option>Outra / Não identificada</option>
-</select>
-
-<label>Resultado do exame</label>
-<select id="resultado" required>
-<option value="">Selecione</option>
-<option>Positivo</option>
-<option>Negativo</option>
-<option>Inconclusivo</option>
-<option>Aguardando resultado</option>
-</select>
-
-<button type="submit">Salvar registro</button>
-</form>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">🦟</div><div><strong>CHAGAS INFO</strong><small>VIGILÂNCIA EM SAÚDE</small></div></div>
+  <div class="nav-label">MENU PRINCIPAL</div>
+  <nav class="nav">
+    <button class="active" data-page="inicio"><span class="ico">▦</span><span>Painel inicial</span></button>
+    <button data-page="cadastro"><span class="ico">＋</span><span>Nova ocorrência</span></button>
+    <button data-page="ocorrencias"><span class="ico">⌕</span><span>Ocorrências</span></button>
+    <button data-page="mapa"><span class="ico">⌖</span><span>Mapa de ocorrências</span></button>
+    <button data-page="laboratorio"><span class="ico">⚗</span><span>Laboratório</span></button>
+    <button data-page="relatorios"><span class="ico">▤</span><span>Relatórios</span></button>
+  </nav>
+  <div class="nav-label">INFORMAÇÃO</div>
+  <nav class="nav"><button data-page="sobre"><span class="ico">ⓘ</span><span>Sobre o sistema</span></button></nav>
+  <div class="side-foot">São Sebastião do Paraíso – MG<br>Vigilância, informação e prevenção.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">Sistema / <strong id="crumb">Painel inicial</strong></div><div class="user-pill">● VIGILÂNCIA MUNICIPAL</div></header>
+<div class="content">
+<section class="page active" id="inicio">
+ <div class="welcome"><div><div class="eyebrow">CENTRO DE CONTROLE</div><h1>Painel de vigilância</h1><p>Acompanhamento das ocorrências de triatomíneos no município.</p></div><button class="primary" onclick="showPage('cadastro')">＋ Nova ocorrência</button></div>
+ <div class="hero"><div class="hero-copy"><div class="eyebrow">CHAGAS INFO</div><h2>Vigilância, informação e prevenção.</h2><p>Centralize os registros de campo, acompanhe os exames laboratoriais e organize as informações das localidades rurais.</p><button class="primary" onclick="showPage('cadastro')">Registrar ocorrência</button></div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top">Ocorrências registradas <span class="stat-icon">⌕</span></div><div class="num" id="total">0</div><div class="hint">Registros no sistema</div></div>
+  <div class="stat"><div class="stat-top">Exames positivos <span class="stat-icon">⚗</span></div><div class="num" id="positivos">0</div><div class="hint">Resultado informado</div></div>
+  <div class="stat"><div class="stat-top">Exames negativos <span class="stat-icon">✓</span></div><div class="num" id="negativos">0</div><div class="hint">Resultado informado</div></div>
+  <div class="stat"><div class="stat-top">Aguardando exame <span class="stat-icon">◷</span></div><div class="num" id="pendentes">0</div><div class="hint">Sem resultado registrado</div></div>
+ </div>
+ <div class="section-head"><h3>Acesso rápido</h3><span>Módulos do sistema</span></div>
+ <div class="modules">
+  <div class="module" onclick="showPage('cadastro')"><div class="m-icon">＋</div><h4>Nova ocorrência</h4><p>Cadastre localidade, RG rural, imóvel, coleta e espécie.</p></div>
+  <div class="module" onclick="showPage('laboratorio')"><div class="m-icon">⚗</div><h4>Exames laboratoriais</h4><p>Consulte e acompanhe os resultados dos exames.</p></div>
+  <div class="module" onclick="showPage('mapa')"><div class="m-icon">⌖</div><h4>Mapa de ocorrências</h4><p>Visualize os registros com localização informada.</p></div>
+  <div class="module" onclick="showPage('ocorrencias')"><div class="m-icon">▣</div><h4>Registros de campo</h4><p>Pesquise, consulte e organize as ocorrências.</p></div>
+  <div class="module" onclick="showPage('relatorios')"><div class="m-icon">▤</div><h4>Relatórios</h4><p>Exporte os dados cadastrados em planilha CSV.</p></div>
+  <div class="module" onclick="showPage('sobre')"><div class="m-icon">ⓘ</div><h4>Biblioteca e orientações</h4><p>Informações gerais sobre vigilância da doença de Chagas.</p></div>
+ </div>
+ <div class="panel"><h3>Últimas ocorrências</h3><div id="recentes" class="empty">Nenhuma ocorrência cadastrada ainda.</div></div>
 </section>
-
-<section class="card">
-<h3>Registros cadastrados</h3>
-<input id="pesquisa" placeholder="Pesquisar município ou localidade..." oninput="mostrar()">
-<div id="lista"></div>
-<button class="secondary" onclick="exportar()">Exportar planilha CSV</button>
-<p class="small">Os registros desta versão ficam armazenados somente neste navegador.</p>
+<section class="page" id="cadastro">
+ <div class="welcome"><div><div class="eyebrow">REGISTRO DE CAMPO</div><h1>Nova ocorrência</h1><p>Preencha os dados da localidade, imóvel e triatomíneo encontrado.</p></div></div>
+ <div class="panel"><form id="formOcorrencia">
+ <div class="form-grid">
+  <div class="field"><label>Município</label><input name="municipio" value="São Sebastião do Paraíso" required></div>
+  <div class="field"><label>Data da ocorrência</label><input type="date" name="data" required></div>
+  <div class="field"><label>Localidade rural</label><input name="localidade" placeholder="Nome da localidade" required></div>
+  <div class="field"><label>RG da localidade</label><input name="rg" placeholder="Código / RG rural"></div>
+  <div class="field"><label>Número do imóvel / casa</label><input name="imovel" placeholder="Número ou identificação"></div>
+  <div class="field"><label>Endereço / referência</label><input name="endereco" placeholder="Referência do imóvel"></div>
+  <div class="field"><label>Espécie de barbeiro</label><input name="especie" placeholder="Ex.: Panstrongylus megistus"></div>
+  <div class="field"><label>Quantidade coletada</label><input type="number" min="0" name="quantidade" placeholder="0"></div>
+  <div class="field"><label>Data de envio ao laboratório</label><input type="date" name="envio"></div>
+  <div class="field"><label>Resultado do exame</label><select name="resultado"><option value="Aguardando">Aguardando</option><option value="Positivo">Positivo</option><option value="Negativo">Negativo</option><option value="Não realizado">Não realizado</option></select></div>
+  <div class="field"><label>Latitude (opcional)</label><input name="latitude" placeholder="-20.XXXX"></div>
+  <div class="field"><label>Longitude (opcional)</label><input name="longitude" placeholder="-46.XXXX"></div>
+  <div class="field full"><label>Observações</label><textarea name="observacoes" placeholder="Informações complementares da visita ou coleta"></textarea></div>
+ </div>
+ <div class="form-actions"><button class="primary" type="submit">Salvar ocorrência</button><button class="secondary" type="reset">Limpar campos</button></div>
+ </form><div class="notice">Os registros desta versão ficam armazenados neste navegador/dispositivo. Faça exportações periódicas em Relatórios. Os dados não são enviados automaticamente para um servidor.</div></div>
 </section>
-</main>
-
+<section class="page" id="ocorrencias">
+ <div class="welcome"><div><div class="eyebrow">BASE DE DADOS</div><h1>Ocorrências cadastradas</h1><p>Consulte os registros armazenados neste dispositivo.</p></div><button class="primary" onclick="showPage('cadastro')">＋ Nova ocorrência</button></div>
+ <div class="panel"><div class="toolbar"><input id="busca" placeholder="Buscar por localidade, RG, imóvel ou espécie..."><button class="secondary" onclick="exportCSV()">Exportar CSV</button></div><div class="table-wrap" id="tabelaOcorrencias"></div></div>
+</section>
+<section class="page" id="laboratorio">
+ <div class="welcome"><div><div class="eyebrow">ANÁLISE PARASITOLÓGICA</div><h1>Exames laboratoriais</h1><p>Acompanhamento dos resultados informados nos registros.</p></div></div>
+ <div class="panel"><div class="table-wrap" id="tabelaLab"></div></div>
+</section>
+<section class="page" id="mapa">
+ <div class="welcome"><div><div class="eyebrow">DISTRIBUIÇÃO ESPACIAL</div><h1>Mapa de ocorrências</h1><p>Os pontos dependem das coordenadas informadas no cadastro.</p></div></div>
+ <div class="panel"><div id="mapaLista" class="empty">Cadastre ocorrências com latitude e longitude para visualizar os pontos no mapa.</div></div>
+ <div class="notice">Nesta versão, o módulo apresenta os registros georreferenciados e permite abrir a localização no mapa. A integração direta com seus mapas existentes será uma etapa separada.</div>
+</section>
+<section class="page" id="relatorios">
+ <div class="welcome"><div><div class="eyebrow">GESTÃO DA INFORMAÇÃO</div><h1>Relatórios e exportação</h1><p>Exporte os registros para abrir em Excel ou LibreOffice.</p></div></div>
+ <div class="panel"><h3>Exportar base de ocorrências</h3><p style="font-size:12px;color:#718096">Gera um arquivo CSV com os campos cadastrados.</p><button class="primary" onclick="exportCSV()">⇩ Baixar planilha CSV</button><p id="exportInfo" style="font-size:11px;color:#718096;margin-top:12px"></p></div>
+</section>
+<section class="page" id="sobre">
+ <div class="welcome"><div><div class="eyebrow">CHAGAS INFO</div><h1>Sobre o sistema</h1><p>Ferramenta de apoio à organização das ações de vigilância de triatomíneos.</p></div></div>
+ <div class="panel"><h3>Vigilância, informação e prevenção</h3><p style="font-size:13px;line-height:1.7;color:#526477">O CHAGAS INFO foi pensado para reunir informações de campo, identificação de localidades e imóveis, registros de coleta e acompanhamento laboratorial relacionados à vigilância da doença de Chagas em São Sebastião do Paraíso – MG.</p><p style="font-size:13px;line-height:1.7;color:#526477">Esta é uma primeira versão local. Antes de utilizar dados pessoais ou informações identificáveis de moradores, é necessário definir hospedagem segura, controle de acesso, cópias de segurança e regras de proteção de dados.</p></div>
+</section>
+</div></main></div>
 <script>
-let registros=JSON.parse(localStorage.getItem("chagas_registros")||"[]");
-
-document.getElementById("cadastro").addEventListener("submit",function(e){
-e.preventDefault();
-
-let registro={
-municipio:municipio.value,
-localidade:localidade.value,
-codigo:codigo.value,
-imovel:imovel.value,
-data:data.value,
-especie:especie.value,
-resultado:resultado.value
-};
-
-registros.push(registro);
-localStorage.setItem("chagas_registros",JSON.stringify(registros));
-this.reset();
-mostrar();
-alert("Registro salvo com sucesso!");
-});
-
-function mostrar(){
-let busca=document.getElementById("pesquisa").value.toLowerCase();
-let lista=document.getElementById("lista");
-lista.innerHTML="";
-
-registros.forEach((r,i)=>{
-if((r.municipio+" "+r.localidade).toLowerCase().includes(busca)){
-lista.innerHTML+=`
-<div class="record">
-<strong>${r.municipio} - ${r.localidade}</strong><br>
-Código: ${r.codigo}<br>
-Imóvel: ${r.imovel}<br>
-Data: ${r.data}<br>
-Espécie: ${r.especie}<br>
-Resultado: <strong>${r.resultado}</strong><br>
-<button class="danger" onclick="excluir(${i})">Excluir</button>
-</div>`;
-}
-});
-if(!lista.innerHTML) lista.innerHTML="<p>Nenhum registro encontrado.</p>";
-}
-
-function excluir(i){
-if(confirm("Deseja excluir este registro?")){
-registros.splice(i,1);
-localStorage.setItem("chagas_registros",JSON.stringify(registros));
-mostrar();
-}
-}
-
-function exportar(){
-let cabecalho=["Municipio","Localidade","Codigo","Imovel","Data","Especie","Resultado"];
-let linhas=registros.map(r=>[r.municipio,r.localidade,r.codigo,r.imovel,r.data,r.especie,r.resultado]);
-let csv=[cabecalho,...linhas].map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
-let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-let link=document.createElement("a");
-link.href=URL.createObjectURL(blob);
-link.download="registros_chagas.csv";
-link.click();
-URL.revokeObjectURL(link.href);
-}
-
-mostrar();
+const KEY='chagasInfoOcorrenciasV1';
+let registros=JSON.parse(localStorage.getItem(KEY)||'[]');
+const nomes={inicio:'Painel inicial',cadastro:'Nova ocorrência',ocorrencias:'Ocorrências',mapa:'Mapa de ocorrências',laboratorio:'Laboratório',relatorios:'Relatórios',sobre:'Sobre o sistema'};
+function save(){localStorage.setItem(KEY,JSON.stringify(registros));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=nomes[id]||id; if(id==='mapa')renderMapa(); if(id==='laboratorio')renderLab(); if(id==='ocorrencias')renderTabela()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('formOcorrencia').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());d.id=Date.now();registros.unshift(d);save();e.target.reset();alert('Ocorrência salva neste dispositivo.');showPage('ocorrencias')});
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function table(rows,headers){if(!rows.length)return '<div class="empty">Nenhum registro encontrado.</div>';return '<table><thead><tr>'+headers.map(h=>'<th>'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map(h=>'<td>'+esc(r[h[1]]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function renderTabela(){const q=(document.getElementById('busca')?.value||'').toLowerCase();const list=registros.filter(r=>[r.localidade,r.rg,r.imovel,r.especie].join(' ').toLowerCase().includes(q));document.getElementById('tabelaOcorrencias').innerHTML=table(list,[['Data','data'],['Localidade','localidade'],['RG rural','rg'],['Imóvel','imovel'],['Espécie','especie'],['Resultado','resultado']]);}
+document.getElementById('busca').addEventListener('input',renderTabela);
+function renderLab(){document.getElementById('tabelaLab').innerHTML=table(registros,[['Localidade','localidade'],['RG rural','rg'],['Espécie','especie'],['Envio','envio'],['Resultado','resultado']])}
+function renderMapa(){const pontos=registros.filter(r=>r.latitude&&r.longitude);document.getElementById('mapaLista').innerHTML=pontos.length?'<div class="table-wrap">'+table(pontos,[['Localidade','localidade'],['Imóvel','imovel'],['Latitude','latitude'],['Longitude','longitude']])+'</div><p style="font-size:12px">'+pontos.map(r=>'<a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(r.latitude+','+r.longitude)+'">Abrir '+esc(r.localidade)+' no mapa ↗</a>').join('<br>')+'</p>':'Nenhuma ocorrência com coordenadas cadastradas.'}
+function exportCSV(){const cols=['municipio','data','localidade','rg','imovel','endereco','especie','quantidade','envio','resultado','latitude','longitude','observacoes'];const lines=[cols.join(';'),...registros.map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(';'))];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chagas-info-ocorrencias.csv';a.click();URL.revokeObjectURL(a.href);document.getElementById('exportInfo').textContent=registros.length+' registro(s) incluído(s) na exportação.'}
+function render(){document.getElementById('total').textContent=registros.length;document.getElementById('positivos').textContent=registros.filter(r=>r.resultado==='Positivo').length;document.getElementById('negativos').textContent=registros.filter(r=>r.resultado==='Negativo').length;document.getElementById('pendentes').textContent=registros.filter(r=>r.resultado==='Aguardando').length;const recent=registros.slice(0,5);document.getElementById('recentes').innerHTML=recent.length?table(recent,[['Data','data'],['Localidade','localidade'],['Espécie','especie'],['Resultado','resultado']]):'Nenhuma ocorrência cadastrada ainda.';renderTabela();renderLab()}
+render();
 </script>
 </body>
-</html>
+</html
