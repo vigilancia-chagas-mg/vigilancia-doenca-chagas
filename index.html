@@ -1,130 +1,1005 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHAGAS INFO | Vigilância de Triatomíneos</title>
-<style>
-:root{--navy:#14263d;--navy2:#203b59;--teal:#159b91;--bg:#f3f6fa;--ink:#1d2b3a;--muted:#718096;--line:#e5ebf1;--white:#fff;--orange:#e99a42}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
-.app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 24px;border-bottom:1px solid #ffffff20}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--teal);display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:18px;letter-spacing:1.5px}.brand small{color:#b9c9d9;font-size:10px;letter-spacing:1px}
-.nav-label{font-size:10px;color:#8fa5ba;letter-spacing:1.5px;margin:24px 10px 9px}.nav button{width:100%;border:0;background:transparent;color:#cbd6e2;padding:12px;border-radius:9px;text-align:left;display:flex;gap:12px;align-items:center;font-size:13px;cursor:pointer;margin:3px 0}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-foot{margin-top:auto;color:#9db0c3;font-size:11px;padding:18px 9px 4px;line-height:1.6}
-.main{flex:1;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{font-size:13px;color:var(--muted)}.user-pill{background:#edf7f6;color:#167d76;padding:9px 13px;border-radius:20px;font-size:11px;font-weight:700}
-.content{padding:28px 30px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:22px}.eyebrow{color:var(--teal);font-weight:700;font-size:10px;letter-spacing:1.7px;text-transform:uppercase}.welcome h1{margin:7px 0;font-size:26px;color:var(--navy)}.welcome p{margin:0;color:var(--muted);font-size:13px}.primary,.secondary,.danger{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:12px;cursor:pointer}.primary{background:var(--teal);color:white}.primary:hover{background:#10877f}.secondary{background:#edf2f7;color:var(--navy)}.danger{background:#fff0f0;color:#b53d3d}
-.hero{border-radius:15px;overflow:hidden;min-height:220px;background:linear-gradient(90deg,#14263df2 0%,#14263dcc 52%,#14263d20 100%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Triatoma%20infestans%20closeup.jpg') center 36%/cover;display:flex;align-items:center;padding:30px;color:#fff;margin-bottom:22px}.hero-copy{max-width:520px}.hero h2{font-size:24px;margin:8px 0}.hero p{color:#e1eaf2;font-size:13px;line-height:1.6;margin:0 0 17px}.hero .eyebrow{color:#75d6ce}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 24px}.stat,.panel,.module{background:#fff;border:1px solid var(--line);border-radius:12px}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat .num{font-size:27px;font-weight:750;color:var(--navy);margin-top:12px}.stat .hint{font-size:10px;color:var(--muted);margin-top:4px}.stat-icon{width:32px;height:32px;border-radius:9px;background:#e8f6f4;display:grid;place-items:center;color:var(--teal)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h3{font-size:15px;margin:0;color:var(--navy)}.section-head span{font-size:11px;color:var(--muted)}
-.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{padding:18px;cursor:pointer;transition:.15s}.module:hover{transform:translateY(-2px);border-color:#9ad6d1;box-shadow:0 8px 22px #19324b0b}.module .m-icon{width:38px;height:38px;border-radius:10px;background:#edf7f6;display:grid;place-items:center;font-size:19px;margin-bottom:12px}.module h4{margin:0 0 6px;color:var(--navy);font-size:13px}.module p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
-.panel{padding:20px;margin-top:16px}.panel h3{font-size:15px;margin:0 0 15px;color:var(--navy)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-weight:700;background:#fafbfd}td{color:#34465a}.empty{text-align:center;color:var(--muted);padding:28px}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#526477;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ec;border-radius:8px;padding:11px;font:12px Arial;color:var(--ink);background:#fff}.field textarea{min-height:75px;resize:vertical}.form-actions{display:flex;gap:9px;margin-top:17px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}.toolbar input{flex:1;min-width:180px;border:1px solid #dce4ec;border-radius:8px;padding:10px;font-size:12px}
-.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f3e1bd;border-radius:9px;color:#785b2e;font-size:11px;line-height:1.5;margin-top:14px}
-@media(max-width:850px){.sidebar{width:68px;padding:16px 8px}.brand{padding:4px 5px 20px}.brand div:last-child,.nav-label,.nav button span:not(.ico),.side-foot{display:none}.brand-mark{width:42px}.nav button{justify-content:center;padding:13px 5px}.content{padding:20px 15px}.topbar{padding:0 16px}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:22px}.hero{padding:22px;min-height:230px}.hero h2{font-size:21px}.modules{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.content{padding:17px 12px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigilância da Doença de Chagas - MG</title>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #09323d;
+      --secondary: #2a9d8f;
+      --accent: #e76f51;
+      --warning: #e9c46a;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(15, 76, 92, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Cabeçalho & Hero com Panstrongylus */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .badge-mg {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .vector-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .vector-img-box {
+      width: 110px;
+      height: 90px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b2933;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .vector-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vector-info h3 {
+      font-size: 0.95rem;
+      color: #fff;
+      font-style: italic;
+    }
+
+    .vector-info span {
+      display: block;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin-top: 0.2rem;
+    }
+
+    /* Painel de Indicadores (KPIs) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+    }
+
+    .kpi-card.funed-sent { border-left-color: var(--secondary); }
+    .kpi-card.funed-wait { border-left-color: #d97706; }
+    .kpi-card.pits { border-left-color: #2563eb; }
+    .kpi-card.monthly { border-left-color: var(--accent); }
+
+    .kpi-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+
+    /* Navegação por Abas */
+    .nav-wrapper {
+      padding: 0 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--card);
+      padding: 0.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Conteúdo Principal */
+    main {
+      padding: 0 1.25rem 3rem;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    /* Formulários */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    /* Botões */
+    .btn {
+      border: none;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-info { background: #e0f2fe; color: #0369a1; }
+
+    /* Tabelas */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Status Badges */
+    .status {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-local { background: #e2e8f0; color: #334155; }
+    .status-enviada { background: #dbeafe; color: #1d4ed8; }
+    .status-aguardando { background: #fef3c7; color: #b45309; }
+    .status-negativo { background: #dcfce7; color: #15803d; }
+    .status-positivo { background: #fee2e2; color: #b91c1c; }
+    .status-ativo { background: #dcfce7; color: #15803d; }
+    .status-inativo { background: #f1f5f9; color: #64748b; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">🦟</div><div><strong>CHAGAS INFO</strong><small>VIGILÂNCIA EM SAÚDE</small></div></div>
-  <div class="nav-label">MENU PRINCIPAL</div>
-  <nav class="nav">
-    <button class="active" data-page="inicio"><span class="ico">▦</span><span>Painel inicial</span></button>
-    <button data-page="cadastro"><span class="ico">＋</span><span>Nova ocorrência</span></button>
-    <button data-page="ocorrencias"><span class="ico">⌕</span><span>Ocorrências</span></button>
-    <button data-page="mapa"><span class="ico">⌖</span><span>Mapa de ocorrências</span></button>
-    <button data-page="laboratorio"><span class="ico">⚗</span><span>Laboratório</span></button>
-    <button data-page="relatorios"><span class="ico">▤</span><span>Relatórios</span></button>
-  </nav>
-  <div class="nav-label">INFORMAÇÃO</div>
-  <nav class="nav"><button data-page="sobre"><span class="ico">ⓘ</span><span>Sobre o sistema</span></button></nav>
-  <div class="side-foot">São Sebastião do Paraíso – MG<br>Vigilância, informação e prevenção.</div>
-</aside>
-<main class="main">
-<header class="topbar"><div class="crumb">Sistema / <strong id="crumb">Painel inicial</strong></div><div class="user-pill">● VIGILÂNCIA MUNICIPAL</div></header>
-<div class="content">
-<section class="page active" id="inicio">
- <div class="welcome"><div><div class="eyebrow">CENTRO DE CONTROLE</div><h1>Painel de vigilância</h1><p>Acompanhamento das ocorrências de triatomíneos no município.</p></div><button class="primary" onclick="showPage('cadastro')">＋ Nova ocorrência</button></div>
- <div class="hero"><div class="hero-copy"><div class="eyebrow">CHAGAS INFO</div><h2>Vigilância, informação e prevenção.</h2><p>Centralize os registros de campo, acompanhe os exames laboratoriais e organize as informações das localidades rurais.</p><button class="primary" onclick="showPage('cadastro')">Registrar ocorrência</button></div></div>
- <div class="stats">
-  <div class="stat"><div class="stat-top">Ocorrências registradas <span class="stat-icon">⌕</span></div><div class="num" id="total">0</div><div class="hint">Registros no sistema</div></div>
-  <div class="stat"><div class="stat-top">Exames positivos <span class="stat-icon">⚗</span></div><div class="num" id="positivos">0</div><div class="hint">Resultado informado</div></div>
-  <div class="stat"><div class="stat-top">Exames negativos <span class="stat-icon">✓</span></div><div class="num" id="negativos">0</div><div class="hint">Resultado informado</div></div>
-  <div class="stat"><div class="stat-top">Aguardando exame <span class="stat-icon">◷</span></div><div class="num" id="pendentes">0</div><div class="hint">Sem resultado registrado</div></div>
- </div>
- <div class="section-head"><h3>Acesso rápido</h3><span>Módulos do sistema</span></div>
- <div class="modules">
-  <div class="module" onclick="showPage('cadastro')"><div class="m-icon">＋</div><h4>Nova ocorrência</h4><p>Cadastre localidade, RG rural, imóvel, coleta e espécie.</p></div>
-  <div class="module" onclick="showPage('laboratorio')"><div class="m-icon">⚗</div><h4>Exames laboratoriais</h4><p>Consulte e acompanhe os resultados dos exames.</p></div>
-  <div class="module" onclick="showPage('mapa')"><div class="m-icon">⌖</div><h4>Mapa de ocorrências</h4><p>Visualize os registros com localização informada.</p></div>
-  <div class="module" onclick="showPage('ocorrencias')"><div class="m-icon">▣</div><h4>Registros de campo</h4><p>Pesquise, consulte e organize as ocorrências.</p></div>
-  <div class="module" onclick="showPage('relatorios')"><div class="m-icon">▤</div><h4>Relatórios</h4><p>Exporte os dados cadastrados em planilha CSV.</p></div>
-  <div class="module" onclick="showPage('sobre')"><div class="m-icon">ⓘ</div><h4>Biblioteca e orientações</h4><p>Informações gerais sobre vigilância da doença de Chagas.</p></div>
- </div>
- <div class="panel"><h3>Últimas ocorrências</h3><div id="recentes" class="empty">Nenhuma ocorrência cadastrada ainda.</div></div>
-</section>
-<section class="page" id="cadastro">
- <div class="welcome"><div><div class="eyebrow">REGISTRO DE CAMPO</div><h1>Nova ocorrência</h1><p>Preencha os dados da localidade, imóvel e triatomíneo encontrado.</p></div></div>
- <div class="panel"><form id="formOcorrencia">
- <div class="form-grid">
-  <div class="field"><label>Município</label><input name="municipio" value="São Sebastião do Paraíso" required></div>
-  <div class="field"><label>Data da ocorrência</label><input type="date" name="data" required></div>
-  <div class="field"><label>Localidade rural</label><input name="localidade" placeholder="Nome da localidade" required></div>
-  <div class="field"><label>RG da localidade</label><input name="rg" placeholder="Código / RG rural"></div>
-  <div class="field"><label>Número do imóvel / casa</label><input name="imovel" placeholder="Número ou identificação"></div>
-  <div class="field"><label>Endereço / referência</label><input name="endereco" placeholder="Referência do imóvel"></div>
-  <div class="field"><label>Espécie de barbeiro</label><input name="especie" placeholder="Ex.: Panstrongylus megistus"></div>
-  <div class="field"><label>Quantidade coletada</label><input type="number" min="0" name="quantidade" placeholder="0"></div>
-  <div class="field"><label>Data de envio ao laboratório</label><input type="date" name="envio"></div>
-  <div class="field"><label>Resultado do exame</label><select name="resultado"><option value="Aguardando">Aguardando</option><option value="Positivo">Positivo</option><option value="Negativo">Negativo</option><option value="Não realizado">Não realizado</option></select></div>
-  <div class="field"><label>Latitude (opcional)</label><input name="latitude" placeholder="-20.XXXX"></div>
-  <div class="field"><label>Longitude (opcional)</label><input name="longitude" placeholder="-46.XXXX"></div>
-  <div class="field full"><label>Observações</label><textarea name="observacoes" placeholder="Informações complementares da visita ou coleta"></textarea></div>
- </div>
- <div class="form-actions"><button class="primary" type="submit">Salvar ocorrência</button><button class="secondary" type="reset">Limpar campos</button></div>
- </form><div class="notice">Os registros desta versão ficam armazenados neste navegador/dispositivo. Faça exportações periódicas em Relatórios. Os dados não são enviados automaticamente para um servidor.</div></div>
-</section>
-<section class="page" id="ocorrencias">
- <div class="welcome"><div><div class="eyebrow">BASE DE DADOS</div><h1>Ocorrências cadastradas</h1><p>Consulte os registros armazenados neste dispositivo.</p></div><button class="primary" onclick="showPage('cadastro')">＋ Nova ocorrência</button></div>
- <div class="panel"><div class="toolbar"><input id="busca" placeholder="Buscar por localidade, RG, imóvel ou espécie..."><button class="secondary" onclick="exportCSV()">Exportar CSV</button></div><div class="table-wrap" id="tabelaOcorrencias"></div></div>
-</section>
-<section class="page" id="laboratorio">
- <div class="welcome"><div><div class="eyebrow">ANÁLISE PARASITOLÓGICA</div><h1>Exames laboratoriais</h1><p>Acompanhamento dos resultados informados nos registros.</p></div></div>
- <div class="panel"><div class="table-wrap" id="tabelaLab"></div></div>
-</section>
-<section class="page" id="mapa">
- <div class="welcome"><div><div class="eyebrow">DISTRIBUIÇÃO ESPACIAL</div><h1>Mapa de ocorrências</h1><p>Os pontos dependem das coordenadas informadas no cadastro.</p></div></div>
- <div class="panel"><div id="mapaLista" class="empty">Cadastre ocorrências com latitude e longitude para visualizar os pontos no mapa.</div></div>
- <div class="notice">Nesta versão, o módulo apresenta os registros georreferenciados e permite abrir a localização no mapa. A integração direta com seus mapas existentes será uma etapa separada.</div>
-</section>
-<section class="page" id="relatorios">
- <div class="welcome"><div><div class="eyebrow">GESTÃO DA INFORMAÇÃO</div><h1>Relatórios e exportação</h1><p>Exporte os registros para abrir em Excel ou LibreOffice.</p></div></div>
- <div class="panel"><h3>Exportar base de ocorrências</h3><p style="font-size:12px;color:#718096">Gera um arquivo CSV com os campos cadastrados.</p><button class="primary" onclick="exportCSV()">⇩ Baixar planilha CSV</button><p id="exportInfo" style="font-size:11px;color:#718096;margin-top:12px"></p></div>
-</section>
-<section class="page" id="sobre">
- <div class="welcome"><div><div class="eyebrow">CHAGAS INFO</div><h1>Sobre o sistema</h1><p>Ferramenta de apoio à organização das ações de vigilância de triatomíneos.</p></div></div>
- <div class="panel"><h3>Vigilância, informação e prevenção</h3><p style="font-size:13px;line-height:1.7;color:#526477">O CHAGAS INFO foi pensado para reunir informações de campo, identificação de localidades e imóveis, registros de coleta e acompanhamento laboratorial relacionados à vigilância da doença de Chagas em São Sebastião do Paraíso – MG.</p><p style="font-size:13px;line-height:1.7;color:#526477">Esta é uma primeira versão local. Antes de utilizar dados pessoais ou informações identificáveis de moradores, é necessário definir hospedagem segura, controle de acesso, cópias de segurança e regras de proteção de dados.</p></div>
-</section>
-</div></main></div>
-<script>
-const KEY='chagasInfoOcorrenciasV1';
-let registros=JSON.parse(localStorage.getItem(KEY)||'[]');
-const nomes={inicio:'Painel inicial',cadastro:'Nova ocorrência',ocorrencias:'Ocorrências',mapa:'Mapa de ocorrências',laboratorio:'Laboratório',relatorios:'Relatórios',sobre:'Sobre o sistema'};
-function save(){localStorage.setItem(KEY,JSON.stringify(registros));render()}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=nomes[id]||id; if(id==='mapa')renderMapa(); if(id==='laboratorio')renderLab(); if(id==='ocorrencias')renderTabela()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('formOcorrencia').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());d.id=Date.now();registros.unshift(d);save();e.target.reset();alert('Ocorrência salva neste dispositivo.');showPage('ocorrencias')});
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function table(rows,headers){if(!rows.length)return '<div class="empty">Nenhum registro encontrado.</div>';return '<table><thead><tr>'+headers.map(h=>'<th>'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map(h=>'<td>'+esc(r[h[1]]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
-function renderTabela(){const q=(document.getElementById('busca')?.value||'').toLowerCase();const list=registros.filter(r=>[r.localidade,r.rg,r.imovel,r.especie].join(' ').toLowerCase().includes(q));document.getElementById('tabelaOcorrencias').innerHTML=table(list,[['Data','data'],['Localidade','localidade'],['RG rural','rg'],['Imóvel','imovel'],['Espécie','especie'],['Resultado','resultado']]);}
-document.getElementById('busca').addEventListener('input',renderTabela);
-function renderLab(){document.getElementById('tabelaLab').innerHTML=table(registros,[['Localidade','localidade'],['RG rural','rg'],['Espécie','especie'],['Envio','envio'],['Resultado','resultado']])}
-function renderMapa(){const pontos=registros.filter(r=>r.latitude&&r.longitude);document.getElementById('mapaLista').innerHTML=pontos.length?'<div class="table-wrap">'+table(pontos,[['Localidade','localidade'],['Imóvel','imovel'],['Latitude','latitude'],['Longitude','longitude']])+'</div><p style="font-size:12px">'+pontos.map(r=>'<a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(r.latitude+','+r.longitude)+'">Abrir '+esc(r.localidade)+' no mapa ↗</a>').join('<br>')+'</p>':'Nenhuma ocorrência com coordenadas cadastradas.'}
-function exportCSV(){const cols=['municipio','data','localidade','rg','imovel','endereco','especie','quantidade','envio','resultado','latitude','longitude','observacoes'];const lines=[cols.join(';'),...registros.map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(';'))];const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chagas-info-ocorrencias.csv';a.click();URL.revokeObjectURL(a.href);document.getElementById('exportInfo').textContent=registros.length+' registro(s) incluído(s) na exportação.'}
-function render(){document.getElementById('total').textContent=registros.length;document.getElementById('positivos').textContent=registros.filter(r=>r.resultado==='Positivo').length;document.getElementById('negativos').textContent=registros.filter(r=>r.resultado==='Negativo').length;document.getElementById('pendentes').textContent=registros.filter(r=>r.resultado==='Aguardando').length;const recent=registros.slice(0,5);document.getElementById('recentes').innerHTML=recent.length?table(recent,[['Data','data'],['Localidade','localidade'],['Espécie','especie'],['Resultado','resultado']]):'Nenhuma ocorrência cadastrada ainda.';renderTabela();renderLab()}
-render();
-</script>
+
+  <header>
+    <div class="container hero-grid">
+      <div>
+        <span class="badge-mg">VIGILÂNCIA ENTOMOLÓGICA • MINAS GERAIS</span>
+        <h1>Vigilância da Doença de Chagas</h1>
+        <p>Controle de ocorrências de triatomíneos, rede de PITs, remessas laboratoriais à FUNED e produção mensal de campo.</p>
+        <div class="backup-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportarDados()">⬇ Exportar Backup (JSON)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            ⬆ Importar Backup
+            <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importarDados(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Card com Foto do Panstrongylus -->
+      <div class="vector-card">
+        <div class="vector-img-box">
+          <!-- Salve a foto desejada na pasta do repositório como 'panstrongylus.jpg' -->
+          <img
+            src="panstrongylus.jpg"
+            alt="Panstrongylus megistus"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%2290%22 viewBox=%220 0 110 90%22><rect width=%22110%22 height=%2290%22 fill=%22%230b2933%22/><text x=%2250%25%22 y=%2245%25%22 fill=%22%23e9c46a%22 font-family=%22sans-serif%22 font-size=%2211%22 font-weight=%22bold%22 text-anchor=%22middle%22>Panstrongylus</text><text x=%2250%25%22 y=%2265%25%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%229%22 text-anchor=%22middle%22>panstrongylus.jpg</text></svg>';"
+          />
+        </div>
+        <div class="vector-info">
+          <h3>Panstrongylus megistus</h3>
+          <span>Principal vetor silvestre/domiciliar em MG. Antenas inseridas próximas aos olhos e corpo robusto com manchas avermelhadas.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Indicadores Gerais -->
+  <section class="container kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">Ocorrências Registradas</div>
+      <div class="kpi-value" id="kpiOcorrencias">0</div>
+    </div>
+    <div class="kpi-card funed-sent">
+      <div class="kpi-title">Amostras Enviadas à FUNED</div>
+      <div class="kpi-value" id="kpiFunedEnviadas">0</div>
+    </div>
+    <div class="kpi-card funed-wait">
+      <div class="kpi-title">Aguardando Resultado FUNED</div>
+      <div class="kpi-value" id="kpiFunedAguardando">0</div>
+    </div>
+    <div class="kpi-card pits">
+      <div class="kpi-title">PITs Ativos</div>
+      <div class="kpi-value" id="kpiPits">0</div>
+    </div>
+    <div class="kpi-card monthly">
+      <div class="kpi-title">Imóveis Trabalhados (Ano)</div>
+      <div class="kpi-value" id="kpiTrabalhos">0</div>
+    </div>
+  </section>
+
+  <!-- Menu de Navegação -->
+  <div class="container nav-wrapper">
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="abrirAba('aba-ocorrencias', this)">1. Registrar Ocorrência</button>
+      <button class="tab-btn" onclick="abrirAba('aba-funed', this)">2. Amostras & Resultados FUNED</button>
+      <button class="tab-btn" onclick="abrirAba('aba-pits', this)">3. Cadastro de PITs</button>
+      <button class="tab-btn" onclick="abrirAba('aba-mensal', this)">4. Trabalhos Realizados Mensais</button>
+    </nav>
+  </div>
+
+  <main class="container">
+
+    <!-- ABA 1: REGISTRAR OCORRÊNCIA (UNIFICADA) -->
+    <section id="aba-ocorrencias" class="tab-section active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Registrar Ocorrência de Triatomíneo</h2>
+        </div>
+        <form id="formOcorrencia" onsubmit="salvarOcorrencia(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ocData">Data da Captura/Notificação *</label>
+              <input type="date" id="ocData" required />
+            </div>
+            <div class="form-group">
+              <label for="ocLocalidade">Localidade / Comunidade / Bairro *</label>
+              <input type="text" id="ocLocalidade" placeholder="Ex.: Zona Rural - Córrego Fundo" required />
+            </div>
+            <div class="form-group">
+              <label for="ocEndereco">Endereço / Ponto de Referência *</label>
+              <input type="text" id="ocEndereco" placeholder="Ex.: Fazenda Boa Vista, s/n" required />
+            </div>
+            <div class="form-group">
+              <label for="ocMorador">Nome do Morador / Notificante</label>
+              <input type="text" id="ocMorador" placeholder="Nome completo" />
+            </div>
+            <div class="form-group">
+              <label for="ocAmbiente">Ambiente de Captura *</label>
+              <select id="ocAmbiente" required>
+                <option value="Intradomicílio">Intradomicílio (dentro da casa)</option>
+                <option value="Peridomicílio">Peridomicílio (galinheiro, paiol, curral)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ocEspecie">Espécie Suspeita</label>
+              <select id="ocEspecie">
+                <option value="Panstrongylus megistus">Panstrongylus megistus</option>
+                <option value="Triatoma sordida">Triatoma sordida</option>
+                <option value="Triatoma infestans">Triatoma infestans</option>
+                <option value="Rhodnius neglectus">Rhodnius neglectus</option>
+                <option value="Outro / Não identificado">Outro / Não identificado</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ocQtd">Quantidade de Exemplares *</label>
+              <input type="number" id="ocQtd" min="1" value="1" required />
+            </div>
+            <div class="form-group">
+              <label for="ocPit">PIT de Origem (opcional)</label>
+              <select id="ocPit">
+                <option value="">Entrega direta / Busca ativa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ocStatusFuned">Situação da Amostra (FUNED) *</label>
+              <select id="ocStatusFuned" required>
+                <option value="Triagem Local">Triagem Local (não enviada)</option>
+                <option value="Enviada à FUNED">Enviada à FUNED</option>
+                <option value="Aguardando Resultado">Aguardando Resultado da FUNED</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ocProtocolo">Nº Protocolo / Ofício FUNED</label>
+              <input type="text" id="ocProtocolo" placeholder="Ex.: FUNED-2026-014" />
+            </div>
+          </div>
+          <div style="margin-top: 1.2rem;">
+            <button type="submit" class="btn btn-primary">Salvar Ocorrência</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Histórico de Ocorrências Registradas</h2>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Localidade / Endereço</th>
+                <th>Ambiente</th>
+                <th>Espécie (Qtd)</th>
+                <th>Status FUNED</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaOcorrencias"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: AMOSTRAS ENVIADAS E AGUARDANDO RESULTADO FUNED -->
+    <section id="aba-funed" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>Acompanhamento Laboratorial — FUNED</h2>
+          <div class="filter-bar">
+            <button class="btn btn-sm btn-primary" onclick="filtrarFuned('TODOS')">Todas Remessas</button>
+            <button class="btn btn-sm btn-info" onclick="filtrarFuned('Enviada à FUNED')">Enviadas à FUNED</button>
+            <button class="btn btn-sm" style="background:#fef3c7;color:#b45309;" onclick="filtrarFuned('Aguardando Resultado')">Aguardando Resultado</button>
+            <button class="btn btn-sm" style="background:#dcfce7;color:#15803d;" onclick="filtrarFuned('Concluído')">Resultados Recebidos</button>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">
+          Gerencie aqui as amostras encaminhadas à Fundação Ezequiel Dias (FUNED), atualize para <strong>Aguardando Resultado</strong> ou registre o laudo final de exame parasitológico (<em>Trypanosoma cruzi</em>).
+        </p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocolo</th>
+                <th>Data</th>
+                <th>Localidade / Morador</th>
+                <th>Espécie (Qtd)</th>
+                <th>Status Atual</th>
+                <th>Laudo / Resultado</th>
+                <th>Atualizar Situação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaFuned"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: CADASTRO DE PITS -->
+    <section id="aba-pits" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>Cadastrar Posto de Informação de Triatomíneos (PIT)</h2>
+        </div>
+        <form id="formPit" onsubmit="salvarPit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pitNome">Nome / Identificação do PIT *</label>
+              <input type="text" id="pitNome" placeholder="Ex.: PIT Escola Rural São José" required />
+            </div>
+            <div class="form-group">
+              <label for="pitLocalidade">Comunidade / Distrito *</label>
+              <input type="text" id="pitLocalidade" placeholder="Ex.: Distrito de Guardinha" required />
+            </div>
+            <div class="form-group">
+              <label for="pitResponsavel">Colaborador Responsável *</label>
+              <input type="text" id="pitResponsavel" placeholder="Nome do voluntário / servidor" required />
+            </div>
+            <div class="form-group">
+              <label for="pitTelefone">Telefone / WhatsApp</label>
+              <input type="text" id="pitTelefone" placeholder="(35) 99999-9999" />
+            </div>
+            <div class="form-group">
+              <label for="pitStatus">Situação do PIT *</label>
+              <select id="pitStatus">
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 1.2rem;">
+            <button type="submit" class="btn btn-primary">Cadastrar PIT</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>PITs Cadastrados no Município</h2>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>PIT</th>
+                <th>Comunidade / Distrito</th>
+                <th>Responsável</th>
+                <th>Contato</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaPits"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: TRABALHOS REALIZADOS MENSAIS -->
+    <section id="aba-mensal" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>Registrar Trabalhos Realizados Mensais</h2>
+        </div>
+        <form id="formMensal" onsubmit="salvarMensal(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="menMes">Mês / Ano de Referência *</label>
+              <input type="month" id="menMes" required />
+            </div>
+            <div class="form-group">
+              <label for="menLocalidade">Localidade / Zona Trabalhada *</label>
+              <input type="text" id="menLocalidade" placeholder="Ex.: Zona Rural Setor Norte" required />
+            </div>
+            <div class="form-group">
+              <label for="menPesquisados">Imóveis Pesquisados *</label>
+              <input type="number" id="menPesquisados" min="0" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="menPositivos">Imóveis Positivos (com foco)</label>
+              <input type="number" id="menPositivos" min="0" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="menBorrifados">Imóveis Borrifados / Tratados</label>
+              <input type="number" id="menBorrifados" min="0" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="menPalestras">Ações Educativas / Visitas PITs</label>
+              <input type="number" id="menPalestras" min="0" value="0" />
+            </div>
+            <div class="form-group full">
+              <label for="menObs">Observações / Insecticida utilizado / Equipe</label>
+              <input type="text" id="menObs" placeholder="Detalhes relevantes da atividade mensal..." />
+            </div>
+          </div>
+          <div style="margin-top: 1.2rem;">
+            <button type="submit" class="btn btn-primary">Salvar Produção Mensal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Consolidado de Trabalhos Mensais</h2>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês/Ano</th>
+                <th>Localidade</th>
+                <th>Pesquisados</th>
+                <th>Positivos</th>
+                <th>Borrifados</th>
+                <th>Ações Educ./PIT</th>
+                <th>Observações</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaMensal"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Estado da aplicação salvo no localStorage
+    const STORAGE_KEY = 'vigilancia_chagas_mg_v2';
+    let filtroFunedAtual = 'TODOS';
+
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      ocorrencias: [],
+      pits: [],
+      trabalhosMensais: []
+    };
+
+    function persistir() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      atualizarTudo();
+    }
+
+    // Navegação entre abas
+    function abrirAba(idAba, btn) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(idAba).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // --- 1. OCORRÊNCIAS ---
+    function salvarOcorrencia(e) {
+      e.preventDefault();
+      const nova = {
+        id: Date.now(),
+        data: document.getElementById('ocData').value,
+        localidade: document.getElementById('ocLocalidade').value.trim(),
+        endereco: document.getElementById('ocEndereco').value.trim(),
+        morador: document.getElementById('ocMorador').value.trim() || 'Não informado',
+        ambiente: document.getElementById('ocAmbiente').value,
+        especie: document.getElementById('ocEspecie').value,
+        qtd: parseInt(document.getElementById('ocQtd').value, 10) || 1,
+        pitId: document.getElementById('ocPit').value,
+        statusFuned: document.getElementById('ocStatusFuned').value,
+        protocolo: document.getElementById('ocProtocolo').value.trim() || '-',
+        resultadoFuned: 'Pendente'
+      };
+      db.ocorrencias.unshift(nova);
+      e.target.reset();
+      document.getElementById('ocData').valueAsDate = new Date();
+      persistir();
+    }
+
+    function enviarParaFuned(id) {
+      const item = db.ocorrencias.find(o => o.id === id);
+      if (!item) return;
+      const proto = prompt('Informe o número de protocolo/ofício para a FUNED (opcional):', item.protocolo !== '-' ? item.protocolo : '');
+      if (proto !== null) {
+        item.protocolo = proto.trim() || 'S/N';
+        item.statusFuned = 'Enviada à FUNED';
+        persistir();
+      }
+    }
+
+    function excluirOcorrencia(id) {
+      if (confirm('Deseja excluir esta ocorrência?')) {
+        db.ocorrencias = db.ocorrencias.filter(o => o.id !== id);
+        persistir();
+      }
+    }
+
+    // --- 2. FUNED ---
+    function filtrarFuned(filtro) {
+      filtroFunedAtual = filtro;
+      renderizarFuned();
+    }
+
+    function atualizarStatusFuned(id, novoStatus) {
+      const item = db.ocorrencias.find(o => o.id === id);
+      if (!item) return;
+      item.statusFuned = novoStatus;
+      if (novoStatus === 'Concluído') {
+        const res = prompt('Qual foi o resultado do exame parasitológico na FUNED?\nDigite: POSITIVO ou NEGATIVO', 'NEGATIVO');
+        if (res) {
+          item.resultadoFuned = res.trim().toUpperCase();
+        }
+      }
+      persistir();
+    }
+
+    // --- 3. PITS ---
+    function salvarPit(e) {
+      e.preventDefault();
+      const novoPit = {
+        id: Date.now(),
+        nome: document.getElementById('pitNome').value.trim(),
+        localidade: document.getElementById('pitLocalidade').value.trim(),
+        responsavel: document.getElementById('pitResponsavel').value.trim(),
+        telefone: document.getElementById('pitTelefone').value.trim() || '-',
+        status: document.getElementById('pitStatus').value
+      };
+      db.pits.unshift(novoPit);
+      e.target.reset();
+      persistir();
+    }
+
+    function alternarStatusPit(id) {
+      const pit = db.pits.find(p => p.id === id);
+      if (pit) {
+        pit.status = pit.status === 'Ativo' ? 'Inativo' : 'Ativo';
+        persistir();
+      }
+    }
+
+    function excluirPit(id) {
+      if (confirm('Excluir este PIT do cadastro?')) {
+        db.pits = db.pits.filter(p => p.id !== id);
+        persistir();
+      }
+    }
+
+    // --- 4. TRABALHOS MENSAIS ---
+    function salvarMensal(e) {
+      e.preventDefault();
+      const reg = {
+        id: Date.now(),
+        mes: document.getElementById('menMes').value,
+        localidade: document.getElementById('menLocalidade').value.trim(),
+        pesquisados: parseInt(document.getElementById('menPesquisados').value, 10) || 0,
+        positivos: parseInt(document.getElementById('menPositivos').value, 10) || 0,
+        borrifados: parseInt(document.getElementById('menBorrifados').value, 10) || 0,
+        palestras: parseInt(document.getElementById('menPalestras').value, 10) || 0,
+        obs: document.getElementById('menObs').value.trim() || '-'
+      };
+      db.trabalhosMensais.unshift(reg);
+      e.target.reset();
+      persistir();
+    }
+
+    function excluirMensal(id) {
+      if (confirm('Excluir este registro mensal?')) {
+        db.trabalhosMensais = db.trabalhosMensais.filter(m => m.id !== id);
+        persistir();
+      }
+    }
+
+    // --- RENDERIZAÇÃO ---
+    function formatarData(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      return d ? `${d}/${m}/${y}` : `${m}/${y}`;
+    }
+
+    function badgeStatusFuned(status, resultado) {
+      if (status === 'Triagem Local') return '<span class="status status-local">Triagem Local</span>';
+      if (status === 'Enviada à FUNED') return '<span class="status status-enviada">Enviada à FUNED</span>';
+      if (status === 'Aguardando Resultado') return '<span class="status status-aguardando">Aguardando Resultado</span>';
+      if (status === 'Concluído') {
+        const cls = resultado && resultado.includes('POSITIVO') ? 'status-positivo' : 'status-negativo';
+        return `<span class="status ${cls}">Concluído (${resultado})</span>`;
+      }
+      return status;
+    }
+
+    function renderizarOcorrencias() {
+      const tbody = document.getElementById('tabelaOcorrencias');
+      if (!db.ocorrencias.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Nenhuma ocorrência registrada ainda.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = db.ocorrencias.map(o => `
+        <tr>
+          <td>${formatarData(o.data)}</td>
+          <td><strong>${o.localidade}</strong><br><small style="color:var(--muted)">${o.endereco} • Morador: ${o.morador}</small></td>
+          <td>${o.ambiente}</td>
+          <td><em>${o.especie}</em> (${o.qtd})</td>
+          <td>${badgeStatusFuned(o.statusFuned, o.resultadoFuned)}</td>
+          <td>
+            ${o.statusFuned === 'Triagem Local' ? `<button class="btn btn-sm btn-info" onclick="enviarParaFuned(${o.id})">Enviar FUNED</button>` : ''}
+            <button class="btn btn-sm btn-danger" onclick="excluirOcorrencia(${o.id})">Excluir</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderizarFuned() {
+      const tbody = document.getElementById('tabelaFuned');
+      const remessas = db.ocorrencias.filter(o => o.statusFuned !== 'Triagem Local');
+      const filtradas = filtroFunedAtual === 'TODOS'
+        ? remessas
+        : remessas.filter(o => o.statusFuned === filtroFunedAtual);
+
+      if (!filtradas.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhuma amostra encontrada neste filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtradas.map(o => `
+        <tr>
+          <td><strong>${o.protocolo}</strong></td>
+          <td>${formatarData(o.data)}</td>
+          <td>${o.localidade}<br><small style="color:var(--muted)">${o.morador}</small></td>
+          <td><em>${o.especie}</em> (${o.qtd})</td>
+          <td>${badgeStatusFuned(o.statusFuned, o.resultadoFuned)}</td>
+          <td><strong>${o.resultadoFuned}</strong></td>
+          <td style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-info" onclick="atualizarStatusFuned(${o.id}, 'Enviada à FUNED')">Enviada</button>
+            <button class="btn btn-sm" style="background:#fef3c7;color:#b45309;" onclick="atualizarStatusFuned(${o.id}, 'Aguardando Resultado')">Aguardando</button>
+            <button class="btn btn-sm btn-secondary" onclick="atualizarStatusFuned(${o.id}, 'Concluído')">Lançar Laudo</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderizarPits() {
+      const tbody = document.getElementById('tabelaPits');
+      const selectPit = document.getElementById('ocPit');
+
+      selectPit.innerHTML = '<option value="">Entrega direta / Busca ativa</option>' +
+        db.pits.filter(p => p.status === 'Ativo').map(p => `<option value="${p.id}">${p.nome} (${p.localidade})</option>`).join('');
+
+      if (!db.pits.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Nenhum PIT cadastrado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = db.pits.map(p => `
+        <tr>
+          <td><strong>${p.nome}</strong></td>
+          <td>${p.localidade}</td>
+          <td>${p.responsavel}</td>
+          <td>${p.telefone}</td>
+          <td><span class="status ${p.status === 'Ativo' ? 'status-ativo' : 'status-inativo'}">${p.status}</span></td>
+          <td>
+            <button class="btn btn-sm btn-info" onclick="alternarStatusPit(${p.id})">Ativar/Inativar</button>
+            <button class="btn btn-sm btn-danger" onclick="excluirPit(${p.id})">Excluir</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderizarMensal() {
+      const tbody = document.getElementById('tabelaMensal');
+      if (!db.trabalhosMensais.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Nenhum trabalho mensal lançado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = db.trabalhosMensais.map(m => `
+        <tr>
+          <td><strong>${formatarData(m.mes)}</strong></td>
+          <td>${m.localidade}</td>
+          <td>${m.pesquisados}</td>
+          <td>${m.positivos}</td>
+          <td>${m.borrifados}</td>
+          <td>${m.palestras}</td>
+          <td>${m.obs}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="excluirMensal(${m.id})">Excluir</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function atualizarKpis() {
+      document.getElementById('kpiOcorrencias').textContent = db.ocorrencias.length;
+      document.getElementById('kpiFunedEnviadas').textContent = db.ocorrencias.filter(o => o.statusFuned === 'Enviada à FUNED').length;
+      document.getElementById('kpiFunedAguardando').textContent = db.ocorrencias.filter(o => o.statusFuned === 'Aguardando Resultado').length;
+      document.getElementById('kpiPits').textContent = db.pits.filter(p => p.status === 'Ativo').length;
+      const totalImoveis = db.trabalhosMensais.reduce((acc, item) => acc + (item.pesquisados || 0), 0);
+      document.getElementById('kpiTrabalhos').textContent = totalImoveis;
+    }
+
+    function atualizarTudo() {
+      atualizarKpis();
+      renderizarOcorrencias();
+      renderizarFuned();
+      renderizarPits();
+      renderizarMensal();
+    }
+
+    // Exportar / Importar Backup JSON
+    function exportarDados() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-vigilancia-chagas-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarDados(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.ocorrencias && parsed.pits && parsed.trabalhosMensais) {
+            db = parsed;
+            persistir();
+            alert('Backup restaurado com sucesso!');
+          } else {
+            alert('Arquivo inválido.');
+          }
+        } catch {
+          alert('Erro ao ler o arquivo JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Inicialização
+    document.getElementById('ocData').valueAsDate = new Date();
+    atualizarTudo();
+  </script>
 </body>
-</html
+</html>
