@@ -33,7 +33,6 @@
       line-height: 1.5;
     }
 
-    /* Cabeçalho & Hero com Panstrongylus */
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #fff;
@@ -124,7 +123,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Painel de Indicadores (KPIs) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -160,7 +158,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Navegação por Abas */
     .nav-wrapper {
       padding: 0 1.25rem;
       margin-bottom: 1.25rem;
@@ -198,7 +195,6 @@
       color: #fff;
     }
 
-    /* Conteúdo Principal */
     main {
       padding: 0 1.25rem 3rem;
     }
@@ -235,7 +231,6 @@
       color: var(--primary-dark);
     }
 
-    /* Formulários */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -273,7 +268,6 @@
       box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
     }
 
-    /* Botões */
     .btn {
       border: none;
       padding: 0.62rem 1.15rem;
@@ -297,7 +291,6 @@
     .btn-danger { background: #fee2e2; color: #b91c1c; }
     .btn-info { background: #e0f2fe; color: #0369a1; }
 
-    /* Tabelas */
     .table-responsive {
       overflow-x: auto;
     }
@@ -326,7 +319,6 @@
       background: #f8fafc;
     }
 
-    /* Status Badges */
     .status {
       display: inline-block;
       padding: 0.25rem 0.6rem;
@@ -383,10 +375,8 @@
         </div>
       </div>
 
-      <!-- Card com Foto do Panstrongylus -->
       <div class="vector-card">
         <div class="vector-img-box">
-          <!-- Salve a foto desejada na pasta do repositório como 'panstrongylus.jpg' -->
           <img
             src="panstrongylus.jpg"
             alt="Panstrongylus megistus"
@@ -401,7 +391,6 @@
     </div>
   </header>
 
-  <!-- Indicadores Gerais -->
   <section class="container kpi-grid">
     <div class="kpi-card">
       <div class="kpi-title">Ocorrências Registradas</div>
@@ -425,7 +414,6 @@
     </div>
   </section>
 
-  <!-- Menu de Navegação -->
   <div class="container nav-wrapper">
     <nav class="tabs">
       <button class="tab-btn active" onclick="abrirAba('aba-ocorrencias', this)">1. Registrar Ocorrência</button>
@@ -437,7 +425,6 @@
 
   <main class="container">
 
-    <!-- ABA 1: REGISTRAR OCORRÊNCIA (UNIFICADA) -->
     <section id="aba-ocorrencias" class="tab-section active">
       <div class="card">
         <div class="card-header">
@@ -529,7 +516,6 @@
       </div>
     </section>
 
-    <!-- ABA 2: AMOSTRAS ENVIADAS E AGUARDANDO RESULTADO FUNED -->
     <section id="aba-funed" class="tab-section">
       <div class="card">
         <div class="card-header">
@@ -563,7 +549,6 @@
       </div>
     </section>
 
-    <!-- ABA 3: CADASTRO DE PITS -->
     <section id="aba-pits" class="tab-section">
       <div class="card">
         <div class="card-header">
@@ -623,7 +608,6 @@
       </div>
     </section>
 
-    <!-- ABA 4: TRABALHOS REALIZADOS MENSAIS -->
     <section id="aba-mensal" class="tab-section">
       <div class="card">
         <div class="card-header">
@@ -656,7 +640,7 @@
               <input type="number" id="menPalestras" min="0" value="0" />
             </div>
             <div class="form-group full">
-              <label for="menObs">Observações / Insecticida utilizado / Equipe</label>
+              <label for="menObs">Observações / Inseticida utilizado / Equipe</label>
               <input type="text" id="menObs" placeholder="Detalhes relevantes da atividade mensal..." />
             </div>
           </div>
@@ -693,7 +677,6 @@
   </main>
 
   <script>
-    // Estado da aplicação salvo no localStorage
     const STORAGE_KEY = 'vigilancia_chagas_mg_v2';
     let filtroFunedAtual = 'TODOS';
 
@@ -708,7 +691,6 @@
       atualizarTudo();
     }
 
-    // Navegação entre abas
     function abrirAba(idAba, btn) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -716,7 +698,6 @@
       btn.classList.add('active');
     }
 
-    // --- 1. OCORRÊNCIAS ---
     function salvarOcorrencia(e) {
       e.preventDefault();
       const nova = {
@@ -757,7 +738,6 @@
       }
     }
 
-    // --- 2. FUNED ---
     function filtrarFuned(filtro) {
       filtroFunedAtual = filtro;
       renderizarFuned();
@@ -776,7 +756,6 @@
       persistir();
     }
 
-    // --- 3. PITS ---
     function salvarPit(e) {
       e.preventDefault();
       const novoPit = {
@@ -807,7 +786,6 @@
       }
     }
 
-    // --- 4. TRABALHOS MENSAIS ---
     function salvarMensal(e) {
       e.preventDefault();
       const reg = {
@@ -832,7 +810,6 @@
       }
     }
 
-    // --- RENDERIZAÇÃO ---
     function formatarData(iso) {
       if (!iso) return '-';
       const [y, m, d] = iso.split('-');
@@ -965,7 +942,6 @@
       renderizarMensal();
     }
 
-    // Exportar / Importar Backup JSON
     function exportarDados() {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -997,7 +973,6 @@
       reader.readAsText(file);
     }
 
-    // Inicialização
     document.getElementById('ocData').valueAsDate = new Date();
     atualizarTudo();
   </script>
